@@ -1,0 +1,19 @@
+spring:
+  profiles:
+    active: gemini # Change to: anthropic | gemini | vertex | openai | azure-openai | ollama
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
+
+server:
+  port: 8080
+
+app:
+  validation:
+    fallback-to-hardcoded: true   # Use hardcoded mappings if AI call fails
+    max-fields: 100
+
+logging:
+  level:
+    com.company.taxvalidator: DEBUG

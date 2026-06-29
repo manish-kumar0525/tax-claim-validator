@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tax &amp; Claim Validator</title>
+  <link rel="stylesheet" href="/style.css" />
+  <!-- Tabler Icons -->
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <span class="header-icon"><i class="ti ti-file-check"></i></span>
+      <div>
+        <h1>Tax &amp; Claim Validator</h1>
+        <p class="subtitle">Upload your Excel template and generated XML to validate field-by-field</p>
+      </div>
+      <span id="providerBadge" class="provider-badge"></span>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Upload Panel -->
+    <section id="uploadPanel" class="card">
+      <h2><i class="ti ti-upload"></i> Upload Files</h2>
+      <div class="upload-grid">
+        <div class="upload-zone" id="excelZone">
+          <i class="ti ti-table"></i>
+          <p>Excel Template (.xlsx)</p>
+          <input type="file" id="excelFile" accept=".xlsx" />
+          <label for="excelFile" class="btn btn-outline">Choose file</label>
+          <span id="excelFileName" class="file-name"></span>
+        </div>
+        <div class="upload-zone" id="xmlZone">
+          <i class="ti ti-code"></i>
+          <p>Generated XML</p>
+          <input type="file" id="xmlFile" accept=".xml" />
+          <label for="xmlFile" class="btn btn-outline">Choose file</label>
+          <span id="xmlFileName" class="file-name"></span>
+        </div>
+      </div>
+      <div class="upload-actions">
+        <button id="validateBtn" class="btn btn-primary" disabled>
+          <i class="ti ti-player-play"></i> Validate
+        </button>
+      </div>
+    </section>
+
+    <!-- Progress Panel -->
+    <section id="progressPanel" class="card hidden">
+      <h2><i class="ti ti-loader"></i> Validating…</h2>
+      <div id="progressSteps" class="progress-steps"></div>
+    </section>
+
+    <!-- Results Panel -->
+    <section id="resultsPanel" class="card hidden">
+      <div class="results-header">
+        <h2><i class="ti ti-report-analytics"></i> Validation Results</h2>
+        <div class="results-actions">
+          <div class="view-toggle">
+            <button id="simpleViewBtn" class="btn btn-sm active">Simple</button>
+            <button id="detailViewBtn" class="btn btn-sm">Detailed</button>
+          </div>
+          <button id="downloadBtn" class="btn btn-outline btn-sm">
+            <i class="ti ti-download"></i> Export CSV
+          </button>
+          <button id="resetBtn" class="btn btn-outline btn-sm">
+            <i class="ti ti-refresh"></i> New Validation
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary Tiles -->
+      <div id="summaryTiles" class="summary-tiles"></div>
+
+      <!-- Executive Summary -->
+      <div id="executiveSummary" class="executive-summary"></div>
+
+      <!-- Simple View -->
+      <div id="simpleView">
+        <div id="simpleCards" class="issue-cards"></div>
+      </div>
+
+      <!-- Detailed View -->
+      <div id="detailView" class="hidden">
+        <div class="table-wrapper">
+          <table id="detailTable">
+            <thead>
+              <tr>
+                <th>Status</th>
+                <th>Excel Column</th>
+                <th>XML Tag</th>
+                <th>Category</th>
+                <th>Excel Value</th>
+                <th>XML Value</th>
+                <th>Explanation</th>
+              </tr>
+            </thead>
+            <tbody id="detailTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
